@@ -22,6 +22,7 @@ const input: PurchaseOrderInput = {
     model_year: 2020,
     purchase_location: "Houston, TX",
     title_status: null,
+    destination_country: "senegal",
   },
   auctionAt: new Date("2026-10-21T15:30:00Z"),
   maxBidCents: 1_245_000,
@@ -65,5 +66,14 @@ describe("ordre d’achat — annexe B (US-2.3)", () => {
     expect(text).not.toContain("Article 1");
     expect(text).not.toContain("ANNEXE C");
     expect(text).not.toMatch(/[{}]/);
+  });
+
+  it("confirmation de l’âge selon la destination finale (R8)", () => {
+    const senegal = textOf(renderPurchaseOrder(input));
+    expect(senegal).toContain("avoir vérifié que l’âge du véhicule respecte la limite d’âge à l’importation au Sénégal");
+
+    const gambia = textOf(renderPurchaseOrder({ ...input, dossier: { ...input.dossier, destination_country: "gambia" } }));
+    expect(gambia).toContain("le véhicule étant destiné à la Gambie, il n’est pas soumis à la limite d’âge à l’importation au Sénégal");
+    expect(gambia).not.toContain("avoir vérifié que l’âge du véhicule respecte la limite");
   });
 });

@@ -53,6 +53,7 @@ const input: ContractInput = {
     title_status: null,
     purchase_location: "Houston, TX",
     departure_port: null,
+    destination_country: "senegal",
   },
 };
 
@@ -125,6 +126,29 @@ describe("contrat de prestation — fonction generate-document (US-2.2, R14)", (
 
   it("retire la mention PROJET une fois le modèle validé juridiquement", () => {
     expect(textOf(renderContract({ ...input, legalValidated: true }))).not.toContain("PROJET");
+  });
+
+  it("annexe B : confirmation de l’âge selon la destination finale (R8)", () => {
+    expect(textOf(renderContract(input))).toContain(
+      "avoir vérifié que l’âge du véhicule respecte la limite d’âge à l’importation au Sénégal",
+    );
+    const gambia = textOf(renderContract({ ...input, dossier: { ...input.dossier, destination_country: "gambia" } }));
+    expect(gambia).toContain(
+      "le véhicule étant destiné à la Gambie, il n’est pas soumis à la limite d’âge à l’importation au Sénégal",
+    );
+  });
+
+  it("article 5 : clause d’âge selon la destination finale (R8)", () => {
+    const senegal = textOf(renderContract(input));
+    // La prose sénégalaise (valeurs du décret) reste dans le document, pas dans le code.
+    expect(senegal).toContain("fixe cette limite à 10 ans pour les véhicules de tourisme");
+    expect(senegal).not.toContain("débarqué au port de Dakar, puis acheminé vers la Gambie");
+
+    const gambia = textOf(renderContract({ ...input, dossier: { ...input.dossier, destination_country: "gambia" } }));
+    expect(gambia).toContain(
+      "Le véhicule est débarqué au port de Dakar, puis acheminé vers la Gambie, sa destination finale",
+    );
+    expect(gambia).not.toContain("fixe cette limite à 10 ans");
   });
 
   it("calcule l'empreinte SHA-256 (version figée, R15), identique dans la fonction et l'application", async () => {
