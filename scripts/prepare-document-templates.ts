@@ -86,7 +86,11 @@ const AGE_CLAUSE_GAMBIA =
 
 function tagAgeClause(xml: string): string {
   let out = replaceText(xml, AGE_CLAUSE_SENEGAL, `{^dest_gambia}${AGE_CLAUSE_SENEGAL}`);
-  out = replaceText(out, AGE_CLAUSE_END, `${AGE_CLAUSE_END}{/dest_gambia}{#dest_gambia}${AGE_CLAUSE_GAMBIA}{/dest_gambia}`);
+  out = replaceText(
+    out,
+    AGE_CLAUSE_END,
+    `${AGE_CLAUSE_END}{/dest_gambia}{#dest_gambia}${AGE_CLAUSE_GAMBIA}{/dest_gambia}`,
+  );
   return out;
 }
 

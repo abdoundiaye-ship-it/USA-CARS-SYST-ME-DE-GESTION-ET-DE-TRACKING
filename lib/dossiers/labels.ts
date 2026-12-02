@@ -167,11 +167,12 @@ export const CONFIRMATION_LABELS: Record<ConfirmationCode, string> = {
  * mais ceux destinés à la Gambie ne sont pas soumis à la limite d’âge sénégalaise. Les droits et taxes restent
  * ceux du Sénégal (dédouanement à Dakar). Les clés et l’ordre restent identiques.
  */
-export function purchaseOrderAcknowledgements(
-  destination: DestinationCountry,
-): readonly (readonly [string, string])[] {
+export function purchaseOrderAcknowledgements(destination: DestinationCountry): readonly (readonly [string, string])[] {
   return [
-    ["vehicle_info", "a pris connaissance des informations et photos de la plateforme et accepte le véhicule en l’état"],
+    [
+      "vehicle_info",
+      "a pris connaissance des informations et photos de la plateforme et accepte le véhicule en l’état",
+    ],
     [
       "import_age",
       destination === "gambia"

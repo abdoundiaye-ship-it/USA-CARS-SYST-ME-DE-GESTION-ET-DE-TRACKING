@@ -70,10 +70,16 @@ describe("ordre d’achat — annexe B (US-2.3)", () => {
 
   it("confirmation de l’âge selon la destination finale (R8)", () => {
     const senegal = textOf(renderPurchaseOrder(input));
-    expect(senegal).toContain("avoir vérifié que l’âge du véhicule respecte la limite d’âge à l’importation au Sénégal");
+    expect(senegal).toContain(
+      "avoir vérifié que l’âge du véhicule respecte la limite d’âge à l’importation au Sénégal",
+    );
 
-    const gambia = textOf(renderPurchaseOrder({ ...input, dossier: { ...input.dossier, destination_country: "gambia" } }));
-    expect(gambia).toContain("le véhicule étant destiné à la Gambie, il n’est pas soumis à la limite d’âge à l’importation au Sénégal");
+    const gambia = textOf(
+      renderPurchaseOrder({ ...input, dossier: { ...input.dossier, destination_country: "gambia" } }),
+    );
+    expect(gambia).toContain(
+      "le véhicule étant destiné à la Gambie, il n’est pas soumis à la limite d’âge à l’importation au Sénégal",
+    );
     expect(gambia).not.toContain("avoir vérifié que l’âge du véhicule respecte la limite");
   });
 });
